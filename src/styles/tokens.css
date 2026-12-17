@@ -1,0 +1,538 @@
+/**
+ * ==============================================================================
+ * DESIGN SYSTEM - DESIGN TOKENS
+ * Portfolio Geovane Vinicios - Full Stack Developer
+ * ==============================================================================
+ *
+ * This file is the SINGLE SOURCE OF TRUTH for all design tokens across the application.
+ * All colors, alphas, gradients, typography, spacing, radii, elevations, and
+ * transitions are defined here.
+ *
+ * Categorized into:
+ *  1. PRIMITIVE TOKENS (Static base values: palette, raw alphas, base scales)
+ *  2. SEMANTIC TOKENS - LIGHT (Context-aware tokens for light mode)
+ *  3. SEMANTIC TOKENS - DARK (Context-aware tokens for dark mode)
+ *  4. TYPOGRAPHY TOKENS (Font family, scale, weights, line heights, tracking)
+ *  5. SPACING & LAYOUT TOKENS (Grid, margins, paddings, shell widths)
+ *  6. RADIUS TOKENS (Border-radius scale)
+ *  7. ELEVATION & SHADOW TOKENS (Box shadows, glass highlights, vignettes)
+ *  8. MOTION & TRANSITION TOKENS (Durations, easings)
+ *  9. Z-INDEX SCALE (Layering hierarchy)
+ */
+
+:root {
+  /* ============================================================================
+   * 1. PRIMITIVE PALETTE & ALPHAS
+   * ========================================================================= */
+  --primitive-white: #ffffff;
+  --primitive-black: #000000;
+
+  /* Grayscale Palette */
+  --primitive-gray-50:  #f8f9fa;
+  --primitive-gray-100: #f1f3f5;
+  --primitive-gray-200: #e9ecef;
+  --primitive-gray-300: #dee2e6;
+  --primitive-gray-400: #ced4da;
+  --primitive-gray-500: #adb5bd;
+  --primitive-gray-600: #6c757d;
+  --primitive-gray-700: #495057;
+  --primitive-gray-800: #343a40;
+  --primitive-gray-900: #212529;
+  --primitive-gray-950: #121212;
+
+  /* Alpha White Primitives (Transparency scales on white) */
+  --alpha-white-2-5: rgba(255, 255, 255, 0.025);
+  --alpha-white-3:   rgba(255, 255, 255, 0.03);
+  --alpha-white-4:   rgba(255, 255, 255, 0.04);
+  --alpha-white-6:   rgba(255, 255, 255, 0.06);
+  --alpha-white-7:   rgba(255, 255, 255, 0.07);
+  --alpha-white-8:   rgba(255, 255, 255, 0.08);
+  --alpha-white-9:   rgba(255, 255, 255, 0.09);
+  --alpha-white-10:  rgba(255, 255, 255, 0.10);
+  --alpha-white-12:  rgba(255, 255, 255, 0.12);
+  --alpha-white-14:  rgba(255, 255, 255, 0.14);
+  --alpha-white-15:  rgba(255, 255, 255, 0.15);
+  --alpha-white-18:  rgba(255, 255, 255, 0.18);
+  --alpha-white-20:  rgba(255, 255, 255, 0.20);
+  --alpha-white-25:  rgba(255, 255, 255, 0.25);
+  --alpha-white-30:  rgba(255, 255, 255, 0.30);
+  --alpha-white-35:  rgba(255, 255, 255, 0.35);
+  --alpha-white-40:  rgba(255, 255, 255, 0.40);
+  --alpha-white-42:  rgba(255, 255, 255, 0.42);
+  --alpha-white-48:  rgba(255, 255, 255, 0.48);
+  --alpha-white-55:  rgba(255, 255, 255, 0.55);
+  --alpha-white-65:  rgba(255, 255, 255, 0.65);
+  --alpha-white-88:  rgba(255, 255, 255, 0.88);
+  --alpha-white-90:  rgba(255, 255, 255, 0.90);
+  --alpha-white-92:  rgba(255, 255, 255, 0.92);
+  --alpha-white-95:  rgba(255, 255, 255, 0.95);
+  --alpha-white-96:  rgba(255, 255, 255, 0.96);
+
+  /* Alpha Black Primitives (Transparency scales on black) */
+  --alpha-black-2:  rgba(0, 0, 0, 0.02);
+  --alpha-black-4:  rgba(0, 0, 0, 0.04);
+  --alpha-black-5:  rgba(0, 0, 0, 0.05);
+  --alpha-black-6:  rgba(0, 0, 0, 0.06);
+  --alpha-black-8:  rgba(0, 0, 0, 0.08);
+  --alpha-black-12: rgba(0, 0, 0, 0.12);
+  --alpha-black-20: rgba(0, 0, 0, 0.20);
+  --alpha-black-25: rgba(0, 0, 0, 0.25);
+  --alpha-black-30: rgba(0, 0, 0, 0.30);
+  --alpha-black-40: rgba(0, 0, 0, 0.40);
+  --alpha-black-50: rgba(0, 0, 0, 0.50);
+  --alpha-black-60: rgba(0, 0, 0, 0.60);
+  --alpha-black-70: rgba(0, 0, 0, 0.70);
+
+  /* Alpha Ink Primitives (Transparency scales on #212529) */
+  --alpha-ink-6:  rgba(33, 37, 41, 0.06);
+  --alpha-ink-8:  rgba(33, 37, 41, 0.08);
+  --alpha-ink-9:  rgba(33, 37, 41, 0.09);
+  --alpha-ink-10: rgba(33, 37, 41, 0.10);
+  --alpha-ink-13: rgba(33, 37, 41, 0.13);
+  --alpha-ink-14: rgba(33, 37, 41, 0.14);
+  --alpha-ink-30: rgba(33, 37, 41, 0.30);
+
+  /* Accent primitives */
+  --primitive-emerald-500: #10b981;
+  --primitive-emerald-600: #059669;
+  --primitive-emerald-400: #34d399;
+
+  /* ============================================================================
+   * 2. SEMANTIC TOKENS - LIGHT THEME (Default)
+   * ========================================================================= */
+  /* Surfaces & Canvas */
+  --bg-canvas:          var(--primitive-white);
+  --bg-surface:         var(--primitive-white);
+  --bg-surface-subtle:  var(--primitive-gray-50);
+  --bg-surface-raised:  var(--primitive-white);
+
+  /* Typography / Text */
+  --text-primary:       var(--primitive-gray-900);
+  --text-secondary:     var(--primitive-gray-700);
+  --text-tertiary:      var(--primitive-gray-600);
+  --text-muted:         var(--primitive-gray-500);
+
+  /* Borders & Dividers */
+  --border-subtle:      var(--alpha-black-5);
+  --border-default:     var(--primitive-gray-200);
+  --border-strong:      var(--primitive-gray-400);
+  --border-focus:       var(--primitive-gray-800);
+
+  /* Hero & Shimmer Effects */
+  --hero-typing-gradient: linear-gradient(108deg, #666d77 0%, #ffffff 13%, #777f8a 25%, #f5f6f7 38%, #535a66 50%, #f9fafb 63%, #7b838e 76%, #ffffff 88%, #666d77 100%);
+
+  /* Scroll Cue / Hero Explore Button */
+  --scroll-cue-bg:             rgba(255, 255, 255, 0.65);
+  --scroll-cue-shadow:         0 2px 8px var(--alpha-black-4);
+  --scroll-cue-bg-hover:       rgba(255, 255, 255, 0.95);
+  --scroll-cue-shadow-hover:   0 4px 14px var(--alpha-black-8);
+  --scroll-cue-mouse:          var(--primitive-gray-400);
+  --scroll-cue-mouse-hover:    var(--primitive-gray-900);
+  --scroll-cue-wheel:          var(--primitive-gray-800);
+  --scroll-cue-wheel-glow:     none;
+
+  /* Navigation & Glass Surfaces */
+  --nav-glass-bg:          linear-gradient(110deg, var(--alpha-white-42), rgba(241, 243, 245, 0.28) 48%, var(--alpha-white-40));
+  --nav-glass-border:      var(--alpha-white-92);
+  --nav-glass-shadow:      0 8px 32px var(--alpha-ink-10), inset 0 1px 0 var(--alpha-white-90);
+  --nav-link-color:        var(--primitive-gray-700);
+  --nav-link-hover-color:  var(--primitive-gray-900);
+  --nav-link-hover-bg:     var(--alpha-ink-6);
+  --nav-link-active-color: var(--primitive-gray-900);
+  --nav-indicator-bg:      var(--alpha-white-88);
+  --nav-indicator-border:  var(--alpha-ink-9);
+  --nav-indicator-shadow:  0 1px 4px var(--alpha-ink-13), inset 0 1px 1px var(--alpha-white-96);
+
+  /* Mobile Nav & Menu */
+  --mobile-menu-btn-bg:     var(--alpha-white-55);
+  --mobile-menu-btn-border: var(--alpha-white-92);
+  --mobile-menu-btn-color:  var(--primitive-gray-900);
+  --mobile-menu-btn-shadow: 0 2px 8px var(--alpha-ink-8), inset 0 1px 0 var(--alpha-white-90);
+  --mobile-panel-bg:        linear-gradient(110deg, var(--alpha-white-55), rgba(241, 243, 245, 0.45) 48%, var(--alpha-white-55));
+  --mobile-panel-border:    var(--alpha-white-92);
+  --mobile-panel-shadow:    0 16px 40px var(--alpha-ink-14), inset 0 1px 0 var(--alpha-white-95);
+  --mobile-divider-bg:      var(--alpha-ink-8);
+  --mobile-backdrop-bg:     rgba(0, 0, 0, 0.30);
+
+  /* Flow Button Component */
+  --flow-button-border:      var(--alpha-ink-30);
+  --flow-button-color:       #111111;
+  --flow-button-fill-bg:     #111111;
+  --flow-button-hover-color: #ffffff;
+
+  /* Standard Buttons */
+  --button-primary-bg:    #111827;
+  --button-primary-text:  var(--primitive-white);
+  --button-primary-hover: #1f2937;
+  --button-subtle-bg:     var(--primitive-gray-100);
+  --button-subtle-text:   var(--primitive-gray-700);
+  --button-subtle-hover:  var(--primitive-gray-200);
+
+  /* Status Indicator */
+
+  /* Project Cards */
+  --project-card-bg:                  var(--alpha-white-65);
+  --project-card-border:              var(--primitive-gray-200);
+  --project-card-shadow:              none;
+  --project-card-hover-border:        var(--primitive-gray-400);
+  --project-card-hover-shadow:        0 12px 28px var(--alpha-black-6);
+  --project-card-title:               var(--primitive-gray-900);
+  --project-card-desc:                var(--primitive-gray-600);
+  --project-card-footer-border:       var(--primitive-gray-200);
+  --project-card-mock-bg:             var(--bg-surface-subtle);
+  --project-card-mock-bar-bg:         var(--alpha-black-2);
+  --project-card-mock-badge-valid-bg: rgba(16, 185, 129, 0.12);
+  --project-card-mock-badge-valid-fg: var(--primitive-emerald-600);
+
+  /* About Section Skills & Badges */
+  --about-skill-card-bg:            var(--primitive-white);
+  --about-skill-card-border:        var(--primitive-gray-200);
+  --about-skill-card-shadow:        0 1px 2px var(--alpha-black-2);
+  --about-skill-card-hover-border:  var(--primitive-gray-400);
+  --about-skill-card-hover-shadow:  0 4px 12px var(--alpha-black-5);
+  
+  /* Unified Tags & Chips */
+  --tag-bg:                         var(--primitive-gray-100);
+  --tag-border:                     var(--alpha-black-4);
+  --tag-color:                      #374151;
+  --tag-icon:                       #4b5563;
+  --tag-hover-bg:                   var(--primitive-gray-200);
+  --tag-hover-border:               var(--alpha-black-12);
+  --tag-hover-color:                var(--primitive-gray-900);
+  --tag-hover-shadow:               0 2px 8px var(--alpha-black-8);
+  --tag-active-bg:                  var(--primitive-white);
+  --tag-active-border:              var(--primitive-gray-900);
+  --tag-active-color:               var(--primitive-gray-950);
+  --tag-active-shadow:              0 4px 14px var(--alpha-black-12);
+
+  --skill-tag-bg:                   var(--tag-bg);
+  --skill-tag-color:                var(--tag-color);
+  --skill-tag-border:               var(--tag-border);
+  --skill-tag-hover-bg:             var(--tag-hover-bg);
+  --skill-tag-hover-color:          var(--tag-hover-color);
+
+  /* Tech Chips (Interactive Cloud Link) */
+  --tech-chip-bg:                   var(--tag-bg);
+  --tech-chip-border:               var(--tag-border);
+  --tech-chip-color:                var(--tag-color);
+  --tech-chip-icon:                 var(--tag-icon);
+  --tech-chip-hover-bg:             var(--tag-hover-bg);
+  --tech-chip-hover-border:         var(--tag-hover-border);
+  --tech-chip-hover-color:          var(--tag-hover-color);
+  --tech-chip-hover-shadow:         var(--tag-hover-shadow);
+  --tech-chip-active-bg:            var(--tag-active-bg);
+  --tech-chip-active-border:        var(--tag-active-border);
+  --tech-chip-active-color:         var(--tag-active-color);
+  --tech-chip-active-shadow:        var(--tag-active-shadow);
+
+  /* Experience Timeline */
+  --exp-row-hover-bg:           var(--bg-surface-subtle);
+  --exp-line-color:             var(--border-default);
+  --exp-line-fill:              var(--text-primary);
+  --exp-marker-bg:              var(--bg-canvas);
+  --exp-marker-border:          var(--border-strong);
+  --exp-marker-passed-bg:       var(--text-primary);
+  --exp-marker-passed-border:   var(--text-primary);
+  --exp-marker-current-ring:    var(--alpha-black-8);
+  --exp-marker-current-glow:    var(--alpha-black-12);
+  --exp-latest-badge-bg:            var(--primitive-white);
+  --exp-latest-badge-border:        var(--alpha-black-8);
+  --exp-latest-badge-shadow:        0 2px 8px var(--alpha-black-8);
+  --exp-latest-badge-hover-shadow:  0 4px 14px var(--alpha-black-12);
+  --exp-latest-badge-icon:          #16a34a;
+  --exp-latest-badge-title:         #15803d;
+  --exp-tag-bg:                 var(--tag-bg);
+  --exp-tag-color:              var(--tag-color);
+  --exp-tag-border:             var(--tag-border);
+  --exp-tag-hover-bg:           var(--tag-hover-bg);
+  --exp-tag-hover-color:        var(--tag-hover-color);
+  --exp-tag-hover-border:       var(--tag-hover-border);
+
+  /* Generic Skill Cards & Study Panels */
+
+  /* Contact Section & Cards */
+  --contact-card-bg:            var(--primitive-white);
+  --contact-card-border:        var(--primitive-gray-200);
+  --contact-card-shadow:        0 2px 10px var(--alpha-black-4);
+  --contact-card-hover-border:  var(--primitive-gray-400);
+  --contact-card-hover-shadow:  0 10px 28px var(--alpha-black-8);
+  --contact-badge-pulse-start:  rgba(16, 185, 129, 0.7);
+  --contact-badge-pulse-end:    rgba(16, 185, 129, 0);
+  --contact-copy-btn-bg:        var(--primitive-gray-100);
+  --contact-copy-btn-border:    var(--primitive-gray-300);
+  --contact-copy-btn-text:      var(--primitive-gray-700);
+  --contact-copy-btn-hover-bg:  var(--primitive-gray-200);
+  --contact-copy-btn-hover-text: var(--primitive-gray-900);
+  --contact-arrow-color:        var(--primitive-gray-400);
+  --contact-arrow-hover-color:  var(--primitive-gray-900);
+
+  /* Contact & Accent Links */
+  --link-accent:        var(--primitive-gray-900);
+  --link-accent-hover:  var(--primitive-black);
+
+  /* Portrait Studio Frame */
+  --portrait-frame-bg:       radial-gradient(circle at 46% 32%, #262c33 0%, #15181c 55%, #090a0c 100%);
+  --portrait-frame-border:   rgba(0, 0, 0, 0.12);
+  --portrait-frame-shadow:   0 20px 40px -12px rgba(0, 0, 0, 0.22), 0 4px 14px rgba(0, 0, 0, 0.08);
+  --portrait-frame-vignette: inset 0 0 60px rgba(0, 0, 0, 0.7);
+
+  /* Backward-Compatibility Variables */
+  --white:    var(--primitive-white);
+  --gray-100: var(--primitive-gray-100);
+  --gray-200: var(--primitive-gray-200);
+  --gray-400: var(--primitive-gray-400);
+  --gray-500: var(--primitive-gray-500);
+  --gray-600: var(--primitive-gray-600);
+  --gray-700: var(--primitive-gray-700);
+  --gray-800: var(--primitive-gray-800);
+  --gray-900: var(--primitive-gray-900);
+
+  /* ============================================================================
+   * 4. TYPOGRAPHY TOKENS
+   * ========================================================================= */
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Font Weights */
+  --weight-medium:   500;
+  --weight-semibold: 600;
+  --weight-bold:     700;
+
+  /* Type Scale */
+  --font-size-xs:  11px;
+
+  /* Line Heights */
+
+  /* Letter Spacing */
+
+  /* ============================================================================
+   * 5. SPACING & LAYOUT TOKENS
+   * ========================================================================= */
+
+  /* Layout Shell Widths */
+  --shell-width: min(1160px, calc(100% - 96px));
+
+  /* ============================================================================
+   * 6. RADIUS TOKENS (Border Radius)
+   * ========================================================================= */
+  --radius-sm:   6px;
+  --radius-lg:   10px;
+  --radius-xl:   12px;
+  --radius-2xl:  16px;
+  --radius-3xl:  24px;
+  --radius-full: 9999px;
+
+  /* ============================================================================
+   * 7. ELEVATION & SHADOW TOKENS
+   * ========================================================================= */
+  --shadow-xs: 0 1px 2px rgb(0 0 0 / 3%);
+  --shadow-sm: 0 1px 3px rgb(0 0 0 / 6%), 0 1px 2px rgb(0 0 0 / 4%);
+
+  /* ============================================================================
+   * 8. MOTION & TRANSITIONS
+   * ========================================================================= */
+  --duration-fast:   150ms;
+  --duration-normal: 250ms;
+
+  --ease-default:   cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* ============================================================================
+   * 9. Z-INDEX SCALE
+   * ========================================================================= */
+  --z-raised:   1;
+}
+
+/* ==============================================================================
+ * 3. SEMANTIC TOKENS - DARK THEME OVERRIDES
+ * ============================================================================== */
+:root.dark {
+  color-scheme: dark;
+
+  /* Surfaces & Canvas */
+  --bg-canvas:          #151719;
+  --bg-surface:         #1c1f21;
+  --bg-surface-subtle:  #181a1c;
+  --bg-surface-raised:  #212528;
+
+  /* Typography / Text */
+  --text-primary:       #f1f3f4;
+  --text-secondary:     #c1c8cb;
+  --text-tertiary:      #a1aaae;
+  --text-muted:         #818b90;
+
+  /* Borders & Dividers */
+  --border-subtle:      var(--alpha-white-8);
+  --border-default:     #303639;
+  --border-strong:      #596166;
+  --border-focus:       #818b90;
+
+  /* Hero & Shimmer Effects */
+  --hero-typing-gradient: linear-gradient(108deg, #818b90 0%, #ffffff 13%, #a1aaae 25%, #f1f3f4 38%, #6c757d 50%, #ffffff 63%, #818b90 76%, #ffffff 88%, #818b90 100%);
+
+  /* Scroll Cue / Hero Explore Button */
+  --scroll-cue-bg:             rgba(28, 31, 33, 0.65);
+  --scroll-cue-shadow:         0 4px 16px var(--alpha-black-30);
+  --scroll-cue-bg-hover:       rgba(34, 38, 41, 0.92);
+  --scroll-cue-shadow-hover:   0 6px 20px var(--alpha-black-50);
+  --scroll-cue-mouse:          var(--alpha-white-40);
+  --scroll-cue-mouse-hover:    var(--primitive-white);
+  --scroll-cue-wheel:          var(--primitive-white);
+  --scroll-cue-wheel-glow:     0 0 6px rgba(255, 255, 255, 0.35);
+
+  /* Navigation & Glass Surfaces */
+  --nav-glass-bg:          linear-gradient(110deg, var(--alpha-white-42), rgba(241, 243, 245, 0.28) 48%, var(--alpha-white-40));
+  --nav-glass-border:      var(--alpha-white-92);
+  --nav-glass-shadow:      0 8px 32px var(--alpha-ink-10), inset 0 1px 0 var(--alpha-white-90);
+  --nav-link-color:        #f1f3f4;
+  --nav-link-hover-color:  var(--primitive-white);
+  --nav-link-hover-bg:     var(--alpha-white-12);
+  --nav-link-active-color: var(--primitive-gray-900);
+  --nav-indicator-bg:      var(--alpha-white-88);
+  --nav-indicator-border:  var(--alpha-ink-9);
+  --nav-indicator-shadow:  0 1px 4px var(--alpha-ink-13), inset 0 1px 1px var(--alpha-white-96);
+
+  /* Mobile Nav & Menu */
+  --mobile-menu-btn-bg:     var(--alpha-white-18);
+  --mobile-menu-btn-border: var(--alpha-white-35);
+  --mobile-menu-btn-color:  var(--primitive-white);
+  --mobile-menu-btn-shadow: 0 2px 8px var(--alpha-black-25), inset 0 1px 0 var(--alpha-white-25);
+  --mobile-panel-bg:        linear-gradient(110deg, rgba(25, 28, 31, 0.75), rgba(32, 36, 40, 0.65) 48%, rgba(25, 28, 31, 0.75));
+  --mobile-panel-border:    var(--alpha-white-18);
+  --mobile-panel-shadow:    0 20px 48px var(--alpha-black-50), inset 0 1px 0 var(--alpha-white-15);
+  --mobile-divider-bg:      var(--alpha-white-12);
+  --mobile-backdrop-bg:     rgba(0, 0, 0, 0.50);
+
+  /* Flow Button Component */
+  --flow-button-border:      var(--alpha-white-48);
+  --flow-button-color:       #f1f3f4;
+  --flow-button-fill-bg:     #ffffff;
+  --flow-button-hover-color: #111111;
+
+  /* Standard Buttons */
+  --button-primary-bg:    #f9fafb;
+  --button-primary-text:  #111827;
+  --button-primary-hover: #ffffff;
+  --button-subtle-bg:     var(--alpha-white-6);
+  --button-subtle-text:   #e8ecee;
+  --button-subtle-hover:  var(--alpha-white-12);
+
+  /* Status Indicator */
+
+  /* Project Cards */
+  --project-card-bg:                  var(--alpha-white-3);
+  --project-card-border:              var(--alpha-white-12);
+  --project-card-shadow:              0 4px 20px var(--alpha-black-20);
+  --project-card-hover-border:        var(--alpha-white-25);
+  --project-card-hover-shadow:        0 14px 32px var(--alpha-black-40);
+  --project-card-title:               #f1f3f4;
+  --project-card-desc:                #9aa0a6;
+  --project-card-footer-border:       var(--alpha-white-10);
+  --project-card-mock-bg:             var(--bg-surface-subtle);
+  --project-card-mock-bar-bg:         var(--alpha-white-3);
+  --project-card-mock-badge-valid-bg: rgba(16, 185, 129, 0.16);
+  --project-card-mock-badge-valid-fg: var(--primitive-emerald-400);
+
+  /* About Section Skills & Badges */
+  --about-skill-card-bg:            var(--alpha-white-2-5);
+  --about-skill-card-border:        var(--alpha-white-9);
+  --about-skill-card-shadow:        none;
+  --about-skill-card-hover-border:  var(--alpha-white-18);
+  --about-skill-card-hover-shadow:  0 4px 16px var(--alpha-black-40);
+
+  /* Unified Tags & Chips */
+  --tag-bg:                         var(--alpha-white-7);
+  --tag-border:                     var(--alpha-white-8);
+  --tag-color:                      #e5e7eb;
+  --tag-icon:                       #cbd5e1;
+  --tag-hover-bg:                   var(--alpha-white-12);
+  --tag-hover-border:               var(--alpha-white-20);
+  --tag-hover-color:                var(--primitive-white);
+  --tag-hover-shadow:               0 2px 10px var(--alpha-black-40);
+  --tag-active-bg:                  var(--alpha-white-15);
+  --tag-active-border:              var(--alpha-white-50);
+  --tag-active-color:               var(--primitive-white);
+  --tag-active-shadow:              0 4px 16px var(--alpha-black-60);
+
+  --skill-tag-bg:                   var(--tag-bg);
+  --skill-tag-color:                var(--tag-color);
+  --skill-tag-border:               var(--tag-border);
+  --skill-tag-hover-bg:             var(--tag-hover-bg);
+  --skill-tag-hover-color:          var(--tag-hover-color);
+
+  /* Tech Chips (Interactive Cloud Link) */
+  --tech-chip-bg:                   var(--tag-bg);
+  --tech-chip-border:               var(--tag-border);
+  --tech-chip-color:                var(--tag-color);
+  --tech-chip-icon:                 var(--tag-icon);
+  --tech-chip-hover-bg:             var(--tag-hover-bg);
+  --tech-chip-hover-border:         var(--tag-hover-border);
+  --tech-chip-hover-color:          var(--tag-hover-color);
+  --tech-chip-hover-shadow:         var(--tag-hover-shadow);
+  --tech-chip-active-bg:            var(--tag-active-bg);
+  --tech-chip-active-border:        var(--tag-active-border);
+  --tech-chip-active-color:         var(--tag-active-color);
+  --tech-chip-active-shadow:        var(--tag-active-shadow);
+
+  /* Experience Timeline */
+  --exp-row-hover-bg:           rgba(255, 255, 255, 0.035);
+  --exp-line-color:             var(--alpha-white-10);
+  --exp-line-fill:              var(--text-primary);
+  --exp-marker-bg:              var(--bg-canvas);
+  --exp-marker-border:          var(--alpha-white-30);
+  --exp-marker-passed-bg:       var(--text-primary);
+  --exp-marker-passed-border:   var(--text-primary);
+  --exp-marker-current-ring:    var(--alpha-white-14);
+  --exp-marker-current-glow:    var(--alpha-white-18);
+  --exp-latest-badge-bg:            var(--primitive-white);
+  --exp-latest-badge-border:        rgba(255, 255, 255, 0.16);
+  --exp-latest-badge-shadow:        0 4px 18px var(--alpha-black-50);
+  --exp-latest-badge-hover-shadow:  0 6px 22px var(--alpha-black-70);
+  --exp-latest-badge-icon:          #16a34a;
+  --exp-latest-badge-title:         #15803d;
+  --exp-tag-bg:                 var(--tag-bg);
+  --exp-tag-color:              var(--tag-color);
+  --exp-tag-border:             var(--tag-border);
+  --exp-tag-hover-bg:           var(--tag-hover-bg);
+  --exp-tag-hover-color:        var(--tag-hover-color);
+  --exp-tag-hover-border:       var(--tag-hover-border);
+
+  /* Generic Skill Cards & Study Panels */
+
+  /* Contact Section & Cards */
+  --contact-card-bg:            rgba(28, 31, 33, 0.65);
+  --contact-card-border:        var(--alpha-white-12);
+  --contact-card-shadow:        0 4px 20px var(--alpha-black-30);
+  --contact-card-hover-border:  var(--alpha-white-28);
+  --contact-card-hover-shadow:  0 12px 32px var(--alpha-black-50);
+  --contact-badge-pulse-start:  rgba(16, 185, 129, 0.7);
+  --contact-badge-pulse-end:    rgba(16, 185, 129, 0);
+  --contact-copy-btn-bg:        var(--alpha-white-6);
+  --contact-copy-btn-border:    var(--alpha-white-15);
+  --contact-copy-btn-text:      #c1c8cb;
+  --contact-copy-btn-hover-bg:  var(--alpha-white-12);
+  --contact-copy-btn-hover-text: var(--primitive-white);
+  --contact-arrow-color:        var(--alpha-white-40);
+  --contact-arrow-hover-color:  var(--primitive-white);
+
+  /* Contact & Accent Links */
+  --link-accent:        #9dc9ff;
+  --link-accent-hover:  #c4ddff;
+
+  /* Portrait Studio Frame - White Background with Soft Vignette */
+  --portrait-frame-bg:       radial-gradient(circle at 46% 32%, #4a5059 0%, #30353c 55%, #1c1f23 100%);
+  --portrait-frame-border:   rgba(255, 255, 255, 0.22);
+  --portrait-frame-shadow:   0 20px 48px -10px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.1);
+  --portrait-frame-vignette: inset 0 0 50px rgba(0, 0, 0, 0.14);
+
+  /* Backward Compatibility Mappings */
+  --white:    #151719;
+  --gray-100: #24282b;
+  --gray-200: #303639;
+  --gray-400: #596166;
+  --gray-500: #818b90;
+  --gray-600: #a1aaae;
+  --gray-700: #c1c8cb;
+  --gray-800: #dce1e3;
+  --gray-900: #f1f3f4;
+  color:      #e8ecee;
+  background: #151719;
+}
